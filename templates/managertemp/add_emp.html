@@ -1,0 +1,20 @@
+{% extends "managertemp/base.html" %}
+
+{% block title %}
+Add | Employee
+{% endblock title %}
+
+{% block css %}
+
+{% endblock css %}
+
+{% block content %}
+<center>
+    <form method="post">
+        {% csrf_token %}
+        {{EEUFO.as_p}}
+        {{EEPO.as_p}}
+        <button type="submit">Add Employee</button>
+    </form>
+</center>
+{% endblock content %}

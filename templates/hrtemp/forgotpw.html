@@ -1,0 +1,26 @@
+{% extends "hrtemp/base.html" %}
+
+{% block title %}
+Forgot | Password
+{% endblock title %}
+
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+<div class="forgot-container">
+    <h2>Forgot Your Password?</h2>
+    <p>Enter the New password and Confrim password </p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <input type="text" id="text" name="password" placeholder="Enter your New Password" required>
+            <label for="pw"></label>
+            <input type="text" id="text" name="cpassword" placeholder="Confrim Your Password" required>
+            <label for="pw"></label>
+        </div>
+        <button type="submit" class="submit-button">Reset Password</button>
+    </form>
+</div>
+{% endblock content %}

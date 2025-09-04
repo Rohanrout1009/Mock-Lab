@@ -1,0 +1,25 @@
+{% extends "trainertemp/base.html" %}
+
+{% block title %}
+validate | User
+{% endblock title %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+<div class="forgot-container">
+    <div class="logo">
+    </div>
+    <h2>Forgot Your Password?</h2>
+    <h3>Enter your username</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username"></label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <button type="submit" class="submit-button">Reset Password</button>
+    </form>
+</div>
+{% endblock content %}

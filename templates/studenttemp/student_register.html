@@ -1,0 +1,17 @@
+{% extends "studenttemp/base.html" %}
+
+{% block title %}
+Student | Register
+{% endblock title %}
+
+{% block content %}
+<center>
+    <h1>Student Register </h1>
+    <form method="post" enctype="multipart/form-data">
+        {%csrf_token%}
+        {{ESUFO.as_p}}
+        {{ESPFO.as_p}}
+        <button type="submit">Register</button>
+    </form>
+</center>
+{% endblock content %}

@@ -1,0 +1,23 @@
+{% extends "studenttemp/base.html" %}
+
+{% block title %}
+Valid | OTP
+{% endblock title %}
+
+{% block css %}
+
+{% endblock css %}
+
+{% block content %}
+<div class="otp-container">
+    <h2>Verify Your Account</h2>
+    <p>Please enter the 4-digit OTP sent to your registered email address.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="otp-input-group">
+            <input type="text" name="otp" placeholder="••••••" maxlength="4" required>
+        </div>
+        <button type="submit" class="submit-button">Submit</button>
+    </form>
+</div>
+{% endblock content %}

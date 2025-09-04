@@ -1,0 +1,17 @@
+{% extends "hrtemp/base.html" %}
+
+{% block title %}
+Schedule | Mock
+{% endblock title %}
+
+{% block css %}
+
+{% endblock css %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ESFO.as_p}}
+    <button type="submit">Schedule Mock</button>
+</form>
+{% endblock content %}
