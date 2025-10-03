@@ -7,6 +7,8 @@ import random
 from django.core.mail import send_mail
 
 # Create your views here.
+def home(request):
+    return render(request,'studenttemp/home.html')
 def student_home(request):
     un = request.session.get('username')
     if un:
@@ -67,7 +69,7 @@ def validate(request):
             send_mail(
                 'Welcome to MockLab',
                 message,
-               'drashmiranjan36@gmail.com',
+               'rohanrout001@gmail.com',
                [email],
                fail_silently=False   
             )

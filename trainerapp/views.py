@@ -57,7 +57,7 @@ def validate(request):
             send_mail(
                 'Welcome to MockLab',
                 message,
-               'drashmiranjan36@gmail.com',
+               'rohanrout001@gmail.com',
                [email],
                fail_silently=False   
             )

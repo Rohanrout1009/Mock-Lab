@@ -22,7 +22,7 @@ from .views import *
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', mainhome, name='mainhome'),
+    path('mainhome/', mainhome, name='mainhome'),
     path('studentapp/', include('studentapp.urls')),
     path('managerapp/',include('managerapp.urls')),
     path('hrapp/',include('hrapp.urls')),

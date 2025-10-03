@@ -10,6 +10,9 @@ from django.core.mail import send_mail
 def manager_home(request):
     return render(request,'managertemp/manager_home.html')
 
+def mghome(request):
+    return render(request,'managertemp/mghome.html')
+
 def manager_login(request):
     if request.method == 'POST':
         un = request.POST.get('un')
@@ -54,7 +57,7 @@ def add_emp(request):
             send_mail(
                 'Welcome to Mocklabs',
                 message,
-               'drashmiranjan36@gmail.com',
+               'rohanrout001@gmail.com',
                [email],
                fail_silently=False   
             )

@@ -1,7 +1,7 @@
 {% extends "studenttemp/base.html" %}
 
 {% block title %}
-Student | Home
+Student-Home
 {% endblock title %}
 
 {% block css %}
@@ -12,6 +12,46 @@ Student | Home
 {% endblock css %}
 
 {% block content %}
-<h1>Welcome to Student Home Page<h1/>
-<a href="{{PO.username.url}}"download>Download_Resume</a>
+<div class="container mt-4">
+  
+  <!-- Welcome Heading -->
+  <h2 class="text-center mb-4">
+    Welcome, {{ PO.user.first_name }} {{ PO.user.last_name }}!
+  </h2>
+
+  <!-- Student Card -->
+  <div class="card shadow-lg" style="max-width: 600px; margin: auto;">
+    <div class="row g-0">
+      
+      <!-- Profile Photo Section -->
+      <div class="col-md-4 text-center p-3">
+        {% if PO.profile_pic %}
+          <img src="{{ PO.profile_pic.url }}" class="img-fluid rounded-circle" alt="Profile Picture">
+        {% else %}
+          <img src="https://via.placeholder.com/150" class="img-fluid rounded-circle" alt="No Profile Picture">
+        {% endif %}
+      </div>
+
+      <!-- Student Details Section -->
+      <div class="col-md-8">
+        <div class="card-body">
+          <h4 class="card-title">{{ PO.username.first_name }} {{ PO.username.last_name }}</h4>
+          <p class="card-text"><strong>Phone:</strong> {{ PO.pno }}</p>
+          <p class="card-text"><strong>Address:</strong> {{ PO.add }}</p>
+          <p class="card-text"><strong>Course:</strong> {{ PO.course }}</p>
+
+          <!-- Resume Download -->
+          {% if PO.resume %}
+            <a href="{{ PO.resume.url }}" class="btn btn-primary mt-2" download>
+              📄 Download Resume
+            </a>
+          {% else %}
+            <p class="text-danger mt-2">No resume uploaded</p>
+          {% endif %}
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
 {% endblock content %}

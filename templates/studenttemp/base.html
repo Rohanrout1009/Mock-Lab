@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,12 +20,12 @@
 
 </head>
 <body>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
   <div class="container-fluid">
     <nav class="navbar bg-body-tertiary">
         <div class="container-fluid">
           <a class="navbar-brand" href="{% url "mainhome" %}">
-            <img src="pic.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+            <img src="{% static 'images/pic.png' %}" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
             MOCKLABS
           </a>
         </div>
@@ -33,10 +34,10 @@
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         {% if user.is_authenticated %}
         <li class="nav-item">
-          <a class="nav-link" href="{% url "mainhome" %}">Student_Home</a>
+          <a class="nav-link" href="{% url "mainhome" %}">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{% url "student_logout" %}">Logout</a>
+          <a class="nav-link" href="{% url "student_login" %}">Logout</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{% url "validate" %}">Forgot_password
@@ -44,7 +45,7 @@
         </li>
         {% else %}
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="{% url "student_home" %}">Home</a>
+          <a class="nav-link " aria-current="page" href="{% url "mainhome" %}">Home</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{% url "student_register" %}">Register</a>
@@ -61,8 +62,12 @@
     </div>
   </div>
 </nav>
+
+
       {% block content %}
+      
 
       {% endblock content %}
+      
 </body>
 </html>

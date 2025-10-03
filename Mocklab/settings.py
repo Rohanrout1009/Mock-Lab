@@ -16,6 +16,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATES_DIRS = os.path.join(BASE_DIR,'templates')
 
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
@@ -120,6 +121,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "static"),  # optional shared static folder
+]
 STATICFILES_ROOT = [
     BASE_DIR / 'static'
 ]
@@ -133,8 +137,8 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR,'media')
 
 EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_HOST_USER = 'drashmiranjan36@gmail.com'
-EMAIL_HOST_PASSWORD = 'avwg zxym hdts rxlv'
+EMAIL_HOST_USER = 'rohanrout001@gmail.com'
+EMAIL_HOST_PASSWORD = 'bxmh qhlx wurw iexy'
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
 EMAIL_PORT = 587

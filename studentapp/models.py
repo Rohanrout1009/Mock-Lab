@@ -23,5 +23,5 @@ class StudentProfile(models.Model):
     add = models.TextField()
     course = models.CharField(max_length=50, choices=courses, default='Python Fullstack Development')
     profile_pic = models.ImageField(upload_to='students_profiles/')
-    resume = models.FileField(upload_to=get_upload_path, validators=[(FileExtensionValidator(['pdf','docs']))])
+    resume = models.FileField(upload_to=get_upload_path, validators=[(FileExtensionValidator(['pdf','docx']))])
 
